@@ -9,6 +9,7 @@ import {
   updateHeroTagline,
   deleteHeroTagline,
 } from "@/lib/hero-taglines.functions";
+import { saveAnnouncement, getAnnouncement } from "@/lib/announcement.functions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -24,6 +25,33 @@ export const Route = createFileRoute("/_authenticated/admin/profil")({
 
 type FormState = { visi: string; misi: string; motto: string; motto_arti: string };
 
+function AnnouncementEditor({
+  initial,
+  form,
+  setForm,
+  onSave,
+}: {
+  initial: { title: string; message: string; active: boolean } | null | undefined;
+  form: { title: string; message: string; active: boolean };
+  setForm: (value: { title: string; message: string; active: boolean }) => void;
+  onSave: () => Promise<unknown>;
+}) {
+  useEffect(() => { if (initial) setForm(initial); }, [initial]);
+  const mutation = useMutation({ mutationFn: onSave, onSuccess: () => toast.success("Pengumuman diperbarui."), onError: (err) => toast.error(err instanceof Error ? err.message : "Gagal menyimpan pengumuman.") });
+  return (
+    <section className="max-w-2xl">
+      <h2 className="text-lg font-semibold">Papan Pengumuman</h2>
+      <p className="mt-1 text-sm text-muted-foreground">Pengumuman aktif tampil sebagai banner di beranda.</p>
+      <form className="mt-5 space-y-4" onSubmit={(e) => { e.preventDefault(); mutation.mutate(); }}>
+        <div className="space-y-2"><Label htmlFor="announcement-title">Judul</Label><Input id="announcement-title" maxLength={120} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} /></div>
+        <div className="space-y-2"><Label htmlFor="announcement-message">Pesan</Label><Textarea id="announcement-message" rows={3} maxLength={500} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} /></div>
+        <div className="flex items-center gap-3"><input id="announcement-active" type="checkbox" checked={form.active} onChange={(e) => setForm({ ...form, active: e.target.checked })} /><Label htmlFor="announcement-active">Tampilkan di beranda</Label></div>
+        <Button type="submit" disabled={mutation.isPending}>{mutation.isPending ? "Menyimpan..." : "Simpan pengumuman"}</Button>
+      </form>
+    </section>
+  );
+}
+
 function AdminProfil() {
   const queryClient = useQueryClient();
   const fetchContent = useServerFn(getSiteContent);
@@ -32,6 +60,10 @@ function AdminProfil() {
   const { data, isLoading } = useQuery({ queryKey: ["site-content"], queryFn: () => fetchContent() });
   const [form, setForm] = useState<FormState>({ visi: "", misi: "", motto: "", motto_arti: "" });
   const [loaded, setLoaded] = useState(false);
+  const fetchAnnouncement = useServerFn(getAnnouncement);
+  const saveAnnouncementFn = useServerFn(saveAnnouncement);
+  const announcementQuery = useQuery({ queryKey: ["announcement"], queryFn: () => fetchAnnouncement() });
+  const [announcement, setAnnouncement] = useState({ title: "", message: "", active: false });
 
   useEffect(() => {
     if (data && !loaded) {
@@ -111,6 +143,10 @@ function AdminProfil() {
           {mutation.isPending ? "Menyimpan..." : "Simpan"}
         </Button>
       </form>
+
+      <div className="mt-12 border-t border-border pt-8">
+        <AnnouncementEditor initial={announcementQuery.data} form={announcement} setForm={setAnnouncement} onSave={() => saveAnnouncementFn({ data: announcement })} />
+      </div>
 
       <div className="mt-12 border-t border-border pt-8">
         <HeroTaglines />

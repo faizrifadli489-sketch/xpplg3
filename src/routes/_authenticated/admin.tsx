@@ -44,7 +44,7 @@ const ALL_TABS: { to: string; label: string; exact?: boolean; roles: AppRole[] }
   { to: "/admin/organisasi", label: "Organisasi", roles: ["admin"] },
   { to: "/admin/portofolio", label: "Portofolio", roles: ["admin"] },
   { to: "/admin/jadwal", label: "Jadwal", roles: ["admin"] },
-  { to: "/admin/acara", label: "Acara", roles: ["admin", "sekretaris"] },
+  { to: "/admin/acara", label: "Acara & Tugas", roles: ["admin", "sekretaris"] },
   { to: "/admin/saran", label: "Saran", roles: ["admin"] },
   { to: "/admin/voting", label: "Voting", roles: ["admin"] },
   { to: "/admin/kas", label: "Kas", roles: ["admin", "bendahara"] },
@@ -60,8 +60,8 @@ function AdminLayout() {
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Dashboard Admin</h1>
       <p className="mt-2 text-muted-foreground">
-        Kelola siswa dan akun, blog, organisasi, jadwal, acara, kotak saran, voting, kas, portofolio, dan profil
-        kelas.
+        Kelola siswa dan akun, blog, organisasi, jadwal, acara, tugas, kotak saran, voting, kas, portofolio, dan
+        profil kelas.
       </p>
 
       <nav className="mt-6 flex flex-wrap gap-1 border-b border-border pb-2">

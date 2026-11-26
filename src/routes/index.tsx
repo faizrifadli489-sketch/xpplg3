@@ -5,6 +5,9 @@ import { TodayPanel } from "@/components/class-widgets";
 import { Reveal } from "@/components/reveal";
 import { TypewriterHeading } from "@/components/typewriter-heading";
 import { listHeroTaglines } from "@/lib/hero-taglines.functions";
+import { getAnnouncement } from "@/lib/announcement.functions";
+import { useQuery } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -59,6 +62,12 @@ const sections = [
     description: "Pengumuman, dokumentasi kegiatan, dan hasil karya kami.",
   },
   {
+    to: "/tugas",
+    icon: BookOpen,
+    title: "Pusat Tugas",
+    description: "Lihat deadline dan keterangan tugas kelas.",
+  },
+  {
     to: "/organisasi",
     icon: Network,
     title: "Struktur Organisasi",
@@ -68,6 +77,8 @@ const sections = [
 
 function HomePage() {
   const taglines = Route.useLoaderData().map((t) => t.text);
+  const fetchAnnouncement = useServerFn(getAnnouncement);
+  const announcement = useQuery({ queryKey: ["announcement"], queryFn: () => fetchAnnouncement() });
 
   return (
     <>
@@ -145,6 +156,16 @@ function HomePage() {
           </div>
         </div>
       </section>
+
+      {announcement.data && (
+        <section className="mx-auto max-w-4xl px-4 pt-8 sm:px-6 sm:pt-10 lg:px-8">
+          <div className="rounded-lg border border-spark/40 bg-spark/10 px-4 py-4">
+            <p className="font-mono text-xs text-spark">// pengumuman</p>
+            <h2 className="mt-1 font-display font-semibold">{announcement.data.title}</h2>
+            <p className="mt-1 whitespace-pre-wrap text-sm text-muted-foreground">{announcement.data.message}</p>
+          </div>
+        </section>
+      )}
 
       <section className="mx-auto max-w-4xl px-4 pt-12 sm:px-6 sm:pt-16 lg:px-8">
         <Reveal>

@@ -152,6 +152,13 @@ function AdminKas() {
   const totalStudents = students.data?.length ?? 0;
   const duesData = (dues.data ?? []) as DueRow[];
   const expenses = (overview.data?.expenses ?? []) as ExpenseRow[];
+  const maxExpense = Math.max(...expenses.map((expense) => expense.amount), 1);
+  const exportCash = () => {
+    const rows = [["Jenis", "Nama", "Tanggal", "Nominal"], ...duesData.map((due) => ["Tagihan", due.title, due.due_date ?? "", String(due.amount)]), ...expenses.map((expense) => ["Pengeluaran", expense.description, expense.spent_on, String(expense.amount)])];
+    const csv = rows.map((row) => row.map((value) => `"${value.replaceAll('"', '""')}"`).join(",")).join("\\n");
+    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a"); link.href = url; link.download = `laporan-kas-${wibDateString()}.csv`; link.click(); URL.revokeObjectURL(url);
+  };
 
   return (
     <div className="space-y-10">
@@ -161,6 +168,7 @@ function AdminKas() {
           Siswa hanya melihat status iuran miliknya sendiri, plus saldo dan pengeluaran. Daftar siapa yang belum bayar
           hanya ada di sini.
         </p>
+        <div className="mt-4 flex flex-wrap gap-2"><Button type="button" variant="outline" size="sm" onClick={exportCash}><Download className="mr-1 h-4 w-4" /> Export CSV</Button></div>
         {overview.data && (
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
             <div className="rounded-lg border border-primary bg-primary px-4 py-3 text-primary-foreground">
@@ -290,6 +298,11 @@ function AdminKas() {
         ) : (
           <p className="text-muted-foreground">Belum ada tagihan.</p>
         )}
+      </section>
+
+      <section>
+        <div className="mb-4 flex items-center gap-2"><BarChart3 className="h-4 w-4 text-primary" /><h3 className="font-semibold">Ringkasan pengeluaran</h3></div>
+        {expenses.length > 0 ? <div className="space-y-3 rounded-lg border border-border p-4">{expenses.slice(0, 6).map((expense) => <div key={expense.id}><div className="mb-1 flex justify-between gap-3 text-xs"><span className="truncate">{expense.description}</span><span className="font-mono">{formatRupiah(expense.amount)}</span></div><div className="h-2 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-primary" style={{ width: `${(expense.amount / maxExpense) * 100}%` }} /></div></div>)}</div> : <p className="text-sm text-muted-foreground">Belum ada data pengeluaran untuk divisualisasikan.</p>}
       </section>
 
       <section>
