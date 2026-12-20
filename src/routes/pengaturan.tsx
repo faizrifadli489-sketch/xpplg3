@@ -51,6 +51,12 @@ const STYLE_OPTIONS: { value: UiStyle; label: string; desc: string }[] = [
   { value: "neu", label: "Neumorphism", desc: "Soft UI: elemen timbul dan cekung yang lembut." },
   { value: "cyber", label: "Cyberpunk", desc: "Neon cyan dan magenta. Selalu tampil gelap." },
   { value: "retro", label: "Retro terminal", desc: "Hijau fosfor ala komputer lama. Selalu tampil gelap." },
+  { value: "apple", label: "Apple", desc: "Galeri produk: putih dan parchment, satu biru aksi, tombol kapsul." },
+  { value: "linear", label: "Linear", desc: "Near-black dengan satu aksen lavender. Selalu tampil gelap." },
+  { value: "notion", label: "Notion", desc: "Putih hangat, tombol persegi, aksen ungu." },
+  { value: "spotify", label: "Spotify", desc: "Gelap pekat, hijau fungsional, tombol kapsul kapital. Selalu tampil gelap." },
+  { value: "supabase", label: "Supabase", desc: "Putih bersih dengan hijau zamrud dan teks gelap." },
+  { value: "vercel", label: "Vercel", desc: "Hitam putih tajam, tombol kapsul, bayangan berlapis halus." },
 ];
 
 /** Miniatur gaya; warna ditulis langsung supaya tidak ikut berubah saat gaya aktif berganti. */
@@ -65,6 +71,12 @@ function StylePreview({ kind }: { kind: UiStyle }) {
       backgroundSize: "12px 12px",
     },
     retro: { background: "#030a05" },
+    apple: { background: "#f5f5f7" },
+    linear: { background: "#010102" },
+    notion: { background: "#ffffff" },
+    spotify: { background: "#121212" },
+    supabase: { background: "#ffffff" },
+    vercel: { background: "#fafafa" },
     brutal: { background: "#fff4cc", backgroundImage: "radial-gradient(rgba(17,17,17,.2) 1px, transparent 1px)", backgroundSize: "10px 10px" },
     glass: {
       background:
@@ -77,6 +89,12 @@ function StylePreview({ kind }: { kind: UiStyle }) {
     neu: { background: "#e0e5ec", borderRadius: 14, boxShadow: "6px 6px 12px #a3b1c6, -6px -6px 12px #fff" },
     cyber: { background: "#120a22", border: "1px solid rgba(0,240,255,.6)", borderRadius: 2, boxShadow: "0 0 14px rgba(0,240,255,.35)" },
     retro: { background: "#07130a", border: "1px solid #1f7a3a", borderRadius: 0 },
+    apple: { background: "#fff", border: "1px solid #e0e0e0", borderRadius: 12 },
+    linear: { background: "#0f1011", border: "1px solid #23252a", borderRadius: 8 },
+    notion: { background: "#ffffff", border: "1px solid #e5e3df", borderRadius: 10 },
+    spotify: { background: "#181818", border: "1px solid transparent", borderRadius: 8 },
+    supabase: { background: "#ffffff", border: "1px solid #dfdfdf", borderRadius: 12 },
+    vercel: { background: "#ffffff", border: "1px solid #ebebeb", borderRadius: 10 },
     glass: {
       background: "rgba(255,255,255,.5)",
       border: "1px solid rgba(255,255,255,.8)",
@@ -92,6 +110,12 @@ function StylePreview({ kind }: { kind: UiStyle }) {
     neu: { background: "#12786b", borderRadius: 8, boxShadow: "3px 3px 6px #a3b1c6, -3px -3px 6px #fff" },
     cyber: { background: "#00f0ff", borderRadius: 1, boxShadow: "0 0 10px rgba(0,240,255,.8)" },
     retro: { background: "#33ff66", borderRadius: 0 },
+    apple: { background: "#0066cc", borderRadius: 9999 },
+    linear: { background: "#5e6ad2", borderRadius: 8 },
+    notion: { background: "#5645d4", borderRadius: 6 },
+    spotify: { background: "#1ed760", borderRadius: 9999 },
+    supabase: { background: "#3ecf8e", borderRadius: 6 },
+    vercel: { background: "#171717", borderRadius: 9999 },
   };
   const line: Record<UiStyle, string> = {
     default: "#9aa3b2",
@@ -100,6 +124,12 @@ function StylePreview({ kind }: { kind: UiStyle }) {
     neu: "#9aa3b2",
     cyber: "#ff2bd6",
     retro: "#6fbf86",
+    apple: "#1d1d1f",
+    linear: "#8a8f98",
+    notion: "#787671",
+    spotify: "#b3b3b3",
+    supabase: "#9a9a9a",
+    vercel: "#a1a1a1",
   };
   return (
     <div aria-hidden="true" className="flex h-20 items-center justify-center overflow-hidden rounded-md" style={wrap[kind]}>
