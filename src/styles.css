@@ -463,7 +463,7 @@
 
 /* =====================================================================
    Gaya tampilan pilihan pengunjung (Pengaturan > Gaya tampilan).
-   Diaktifkan lewat atribut <html data-style="brutal|glass">. Tanpa atribut = gaya bawaan.
+   Diaktifkan lewat atribut <html data-style="brutal|glass|neu|cyber|retro|apple|linear|notion|spotify|supabase|vercel">. Tanpa atribut = gaya bawaan.
    Aturan di luar @layer sengaja menang atas utility Tailwind.
    ===================================================================== */
 
@@ -898,6 +898,676 @@ html[data-style="retro"] section.bg-hero {
   border-bottom: 1px solid #1f7a3a;
 }
 
+/* ---------- Apple (galeri produk: kanvas putih/parchment, satu biru aksi, tipografi rapat) ---------- */
+html[data-style="apple"] {
+  --radius: 0.75rem;
+  --background: #f5f5f7;
+  --foreground: #1d1d1f;
+  --card: #ffffff;
+  --card-foreground: #1d1d1f;
+  --popover: #ffffff;
+  --popover-foreground: #1d1d1f;
+  --primary: #0066cc;
+  --primary-foreground: #ffffff;
+  --secondary: #fafafc;
+  --secondary-foreground: #333333;
+  --muted: #f0f0f2;
+  --muted-foreground: #6e6e73;
+  --accent: #e8f1fb;
+  --accent-foreground: #0066cc;
+  /* satu aksen saja: koral bawaan diarahkan ke biru aksi */
+  --spark: #0066cc;
+  --spark-foreground: #ffffff;
+  --destructive: #c4281c;
+  --border: #e0e0e0;
+  --input: #d2d2d7;
+  --ring: #0071e3;
+  --hero: #272729;
+  --hero-foreground: #ffffff;
+  --hero-muted: #cccccc;
+  --hero-line: rgb(255 255 255 / 0.14);
+  --hero-panel: rgb(255 255 255 / 0.06);
+  --apple-shadow: rgba(0, 0, 0, 0.22) 3px 5px 30px 0;
+}
+html.dark[data-style="apple"] {
+  --background: #000000;
+  --foreground: #f5f5f7;
+  --card: #1d1d1f;
+  --card-foreground: #f5f5f7;
+  --popover: #272729;
+  --popover-foreground: #f5f5f7;
+  --primary: #2997ff;
+  --primary-foreground: #ffffff;
+  --secondary: #272729;
+  --secondary-foreground: #f5f5f7;
+  --muted: #1d1d1f;
+  --muted-foreground: #a1a1a6;
+  --accent: #172b40;
+  --accent-foreground: #2997ff;
+  --spark: #2997ff;
+  --spark-foreground: #ffffff;
+  --destructive: #ff6961;
+  --destructive-foreground: #1a0605;
+  --border: rgba(255, 255, 255, 0.12);
+  --input: rgba(255, 255, 255, 0.2);
+  --ring: #2997ff;
+  --hero: #272729;
+  --hero-foreground: #ffffff;
+  --hero-muted: #cccccc;
+}
+html[data-style="apple"] body {
+  font-family: "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, "IBM Plex Sans", sans-serif;
+  letter-spacing: -0.01em;
+  line-height: 1.47;
+}
+html[data-style="apple"] h1,
+html[data-style="apple"] h2,
+html[data-style="apple"] h3 {
+  font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, system-ui, "IBM Plex Sans", sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+html[data-style="apple"] h1 { letter-spacing: -0.03em; line-height: 1.07; }
+/* tanpa bayangan di UI; bayangan tunggal hanya untuk gambar produk */
+html[data-style="apple"] .shadow,
+html[data-style="apple"] .shadow-sm,
+html[data-style="apple"] .shadow-md,
+html[data-style="apple"] .shadow-lg,
+html[data-style="apple"] .shadow-xl {
+  box-shadow: none !important;
+}
+html[data-style="apple"] img.shadow-product,
+html[data-style="apple"] [data-product-image] {
+  box-shadow: var(--apple-shadow);
+}
+html[data-style="apple"] .bg-card,
+html[data-style="apple"] .bg-popover {
+  border-radius: 18px;
+  border-color: var(--border);
+  box-shadow: none;
+}
+html[data-style="apple"] [role="dialog"],
+html[data-style="apple"] [role="menu"] {
+  border-radius: 18px;
+  box-shadow: none;
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+/* nav lengket: kaca buram parchment 80% */
+html[data-style="apple"] header.sticky {
+  background: rgba(245, 245, 247, 0.8);
+  border-color: rgba(0, 0, 0, 0.08);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+html.dark[data-style="apple"] header.sticky {
+  background: rgba(0, 0, 0, 0.72);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+/* tombol aksi: kapsul penuh, tekan = scale 0.95 */
+html[data-style="apple"] button:not([role])[class*="bg-primary"],
+html[data-style="apple"] a[class*="bg-primary"],
+html[data-style="apple"] button:not([role])[class*="bg-spark"],
+html[data-style="apple"] a[class*="bg-spark"],
+html[data-style="apple"] button:not([role])[class*="bg-secondary"],
+html[data-style="apple"] a[class*="bg-secondary"],
+html[data-style="apple"] button:not([role])[class*="border-input"],
+html[data-style="apple"] a[class*="border-input"] {
+  border-radius: 9999px;
+  box-shadow: none;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+html[data-style="apple"] button:not([role])[class*="border-input"],
+html[data-style="apple"] a[class*="border-input"] {
+  background: transparent;
+  color: var(--primary);
+  border-color: var(--primary);
+}
+html[data-style="apple"] button:not([role])[class*="bg-primary"]:active,
+html[data-style="apple"] a[class*="bg-primary"]:active,
+html[data-style="apple"] button:not([role])[class*="bg-spark"]:active,
+html[data-style="apple"] a[class*="bg-spark"]:active,
+html[data-style="apple"] button:not([role])[class*="bg-secondary"]:active,
+html[data-style="apple"] button:not([role])[class*="border-input"]:active {
+  transform: scale(0.95);
+}
+html[data-style="apple"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html[data-style="apple"] select {
+  border-radius: 11px;
+  background: var(--card);
+  border-color: var(--input);
+  box-shadow: none;
+}
+html[data-style="apple"] textarea {
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: none;
+}
+html[data-style="apple"] input:focus-visible,
+html[data-style="apple"] textarea:focus-visible,
+html[data-style="apple"] select:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}
+/* hero = ubin gelap tepi ke tepi, tanpa gradasi */
+html[data-style="apple"] section.bg-hero {
+  background: #272729;
+  border-bottom: 0;
+}
+html[data-style="apple"] section.bg-hero a:not([class*="bg-"]):not([class*="border"]) {
+  color: #2997ff;
+}
+
+/* ---------- Linear (dari DESIGN.md Linear) ---------- */
+html[data-style="linear"] {
+  color-scheme: dark;
+  --radius: 0.5rem;
+  --background: #010102;
+  --foreground: #f7f8f8;
+  --card: #0f1011;
+  --card-foreground: #f7f8f8;
+  --popover: #141516;
+  --popover-foreground: #f7f8f8;
+  --primary: #5e6ad2;
+  --primary-foreground: #ffffff;
+  --secondary: #141516;
+  --secondary-foreground: #f7f8f8;
+  --muted: #0f1011;
+  --muted-foreground: #8a8f98;
+  --accent: #18191a;
+  --accent-foreground: #f7f8f8;
+  --spark: #5e6ad2;
+  --spark-foreground: #ffffff;
+  --destructive: #e5645c;
+  --destructive-foreground: #1a0605;
+  --border: #23252a;
+  --input: #34343a;
+  --ring: #828fff;
+  --hero: #0f1011;
+  --hero-foreground: #f7f8f8;
+  --hero-muted: #d0d6e0;
+  --hero-line: #23252a;
+  --hero-panel: #141516;
+}
+html[data-style="linear"] body { font-family: "Inter", "SF Pro Display", -apple-system, system-ui, "IBM Plex Sans", sans-serif; }
+html[data-style="linear"] h1,
+html[data-style="linear"] h2,
+html[data-style="linear"] h3 {
+  font-family: "Inter", "SF Pro Display", -apple-system, system-ui, "IBM Plex Sans", sans-serif;
+  font-weight: 600; letter-spacing: -0.035em; line-height: 1.1;
+}
+html[data-style="linear"] .shadow,
+html[data-style="linear"] .shadow-sm,
+html[data-style="linear"] .shadow-md,
+html[data-style="linear"] .shadow-lg,
+html[data-style="linear"] .shadow-xl { box-shadow: none !important; }
+html[data-style="linear"] .bg-card,
+html[data-style="linear"] .bg-popover {
+  border-radius: 12px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+}
+html[data-style="linear"] [role="dialog"],
+html[data-style="linear"] [role="menu"] {
+  border-radius: 12px;
+  box-shadow: none;
+}
+html[data-style="linear"] header.sticky {
+  background: rgba(1, 1, 2, 0.8); border-color: #23252a;
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  backdrop-filter: saturate(180%) blur(16px);
+}
+html[data-style="linear"] button:not([role])[class*="bg-primary"],
+html[data-style="linear"] button:not([role])[class*="bg-spark"],
+html[data-style="linear"] button:not([role])[class*="bg-secondary"],
+html[data-style="linear"] button:not([role])[class*="border-input"],
+html[data-style="linear"] a[class*="bg-primary"],
+html[data-style="linear"] a[class*="bg-spark"],
+html[data-style="linear"] a[class*="bg-secondary"],
+html[data-style="linear"] a[class*="border-input"] {
+  border-radius: 8px; font-weight: 500; letter-spacing: 0; box-shadow: none;
+}
+html[data-style="linear"] button:not([role])[class*="border-input"],
+html[data-style="linear"] a[class*="border-input"] {
+  background: #0f1011; color: #f7f8f8; border-color: #23252a;
+}
+html[data-style="linear"] button:not([role])[class*="bg-primary"]:hover,
+html[data-style="linear"] a[class*="bg-primary"]:hover {
+  background: #828fff;
+}
+html[data-style="linear"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html[data-style="linear"] textarea,
+html[data-style="linear"] select {
+  border-radius: 8px;
+  background: var(--card);
+  border-color: var(--input);
+  box-shadow: none;
+}
+html[data-style="linear"] section.bg-hero {
+  background: #0f1011; border-bottom: 1px solid #23252a;
+}
+
+/* ---------- Notion (dari DESIGN.md Notion) ---------- */
+html[data-style="notion"] {
+  --radius: 0.5rem;
+  --background: #ffffff;
+  --foreground: #1a1a1a;
+  --card: #ffffff;
+  --card-foreground: #37352f;
+  --popover: #ffffff;
+  --popover-foreground: #1a1a1a;
+  --primary: #5645d4;
+  --primary-foreground: #ffffff;
+  --secondary: #f6f5f4;
+  --secondary-foreground: #1a1a1a;
+  --muted: #f6f5f4;
+  --muted-foreground: #787671;
+  --accent: #e6e0f5;
+  --accent-foreground: #391c57;
+  --spark: #dd5b00;
+  --spark-foreground: #ffffff;
+  --destructive: #e03131;
+  --border: #e5e3df;
+  --input: #c8c4be;
+  --ring: #5645d4;
+  --hero: #0a1530;
+  --hero-foreground: #ffffff;
+  --hero-muted: #a4a097;
+  --hero-line: rgb(255 255 255 / 0.16);
+  --hero-panel: rgb(255 255 255 / 0.06);
+}
+html.dark[data-style="notion"] {
+  --background: #191919;
+  --foreground: #ebebea;
+  --card: #202020;
+  --card-foreground: #ebebea;
+  --popover: #252525;
+  --popover-foreground: #ebebea;
+  --primary: #8b7cf6;
+  --primary-foreground: #0f0a2e;
+  --secondary: #2a2a2a;
+  --secondary-foreground: #ebebea;
+  --muted: #242424;
+  --muted-foreground: #a4a097;
+  --accent: #2e2850;
+  --accent-foreground: #d6b6f6;
+  --spark: #ff8a3d;
+  --spark-foreground: #1d0c06;
+  --border: rgba(255,255,255,0.1);
+  --input: rgba(255,255,255,0.18);
+  --ring: #8b7cf6;
+  --hero: #0a1530;
+}
+html[data-style="notion"] body { font-family: "Inter", -apple-system, system-ui, "Segoe UI", "IBM Plex Sans", sans-serif; }
+html[data-style="notion"] h1,
+html[data-style="notion"] h2,
+html[data-style="notion"] h3 {
+  font-family: "Inter", -apple-system, system-ui, "Segoe UI", "IBM Plex Sans", sans-serif;
+  font-weight: 600; letter-spacing: -0.02em; line-height: 1.15;
+}
+html[data-style="notion"] .shadow,
+html[data-style="notion"] .shadow-sm,
+html[data-style="notion"] .shadow-md,
+html[data-style="notion"] .shadow-lg,
+html[data-style="notion"] .shadow-xl { box-shadow: none !important; }
+html[data-style="notion"] .bg-card,
+html[data-style="notion"] .bg-popover {
+  border-radius: 12px; box-shadow: none;
+}
+html[data-style="notion"] [role="dialog"],
+html[data-style="notion"] [role="menu"] {
+  border-radius: 12px;
+  box-shadow: none;
+}
+html[data-style="notion"] header.sticky {
+  background: rgba(255, 255, 255, 0.92); border-color: #e5e3df;
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  backdrop-filter: saturate(180%) blur(16px);
+}
+html.dark[data-style="notion"] header.sticky {
+  background: rgba(25, 25, 25, 0.9); border-color: rgba(255,255,255,0.1);
+}
+html[data-style="notion"] button:not([role])[class*="bg-primary"],
+html[data-style="notion"] button:not([role])[class*="bg-spark"],
+html[data-style="notion"] button:not([role])[class*="bg-secondary"],
+html[data-style="notion"] button:not([role])[class*="border-input"],
+html[data-style="notion"] a[class*="bg-primary"],
+html[data-style="notion"] a[class*="bg-spark"],
+html[data-style="notion"] a[class*="bg-secondary"],
+html[data-style="notion"] a[class*="border-input"] {
+  border-radius: 8px; font-weight: 500; box-shadow: none;
+}
+html[data-style="notion"] button:not([role])[class*="border-input"],
+html[data-style="notion"] a[class*="border-input"] {
+  background: transparent; color: var(--foreground); border-color: var(--input);
+}
+html[data-style="notion"] button:not([role])[class*="bg-primary"]:hover,
+html[data-style="notion"] a[class*="bg-primary"]:hover {
+  background: #4534b3;
+}
+html[data-style="notion"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html[data-style="notion"] textarea,
+html[data-style="notion"] select {
+  border-radius: 8px;
+  background: var(--card);
+  border-color: var(--input);
+  box-shadow: none;
+}
+html[data-style="notion"] section.bg-hero {
+  background: #0a1530; border-bottom: 0;
+}
+
+/* ---------- Spotify (dari DESIGN.md Spotify) ---------- */
+html[data-style="spotify"] {
+  color-scheme: dark;
+  --radius: 0.5rem;
+  --background: #121212;
+  --foreground: #ffffff;
+  --card: #181818;
+  --card-foreground: #ffffff;
+  --popover: #282828;
+  --popover-foreground: #ffffff;
+  --primary: #1ed760;
+  --primary-foreground: #000000;
+  --secondary: #1f1f1f;
+  --secondary-foreground: #ffffff;
+  --muted: #1f1f1f;
+  --muted-foreground: #b3b3b3;
+  --accent: #2a2a2a;
+  --accent-foreground: #ffffff;
+  --spark: #1ed760;
+  --spark-foreground: #000000;
+  --destructive: #f3727f;
+  --destructive-foreground: #1a0605;
+  --border: rgba(255,255,255,0.09);
+  --input: #7c7c7c;
+  --ring: #1ed760;
+  --hero: #181818;
+  --hero-foreground: #ffffff;
+  --hero-muted: #b3b3b3;
+  --hero-line: rgba(255,255,255,0.1);
+  --hero-panel: rgba(255,255,255,0.05);
+}
+html[data-style="spotify"] body { font-family: "Circular", "Helvetica Neue", helvetica, arial, "IBM Plex Sans", sans-serif; }
+html[data-style="spotify"] h1,
+html[data-style="spotify"] h2,
+html[data-style="spotify"] h3 {
+  font-family: "Circular", "Helvetica Neue", helvetica, arial, "IBM Plex Sans", sans-serif;
+  font-weight: 700; letter-spacing: -0.01em; line-height: 1.2;
+}
+html[data-style="spotify"] .shadow,
+html[data-style="spotify"] .shadow-sm,
+html[data-style="spotify"] .shadow-md,
+html[data-style="spotify"] .shadow-lg,
+html[data-style="spotify"] .shadow-xl { box-shadow: none !important; }
+html[data-style="spotify"] .bg-card,
+html[data-style="spotify"] .bg-popover {
+  border-radius: 8px; box-shadow: rgba(0,0,0,0.3) 0 8px 8px;
+}
+html[data-style="spotify"] [role="dialog"],
+html[data-style="spotify"] [role="menu"] {
+  border-radius: 12px;
+  box-shadow: rgba(0,0,0,0.5) 0 8px 24px;
+}
+html[data-style="spotify"] header.sticky {
+  background: rgba(18, 18, 18, 0.85); border-color: rgba(255,255,255,0.08);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  backdrop-filter: saturate(180%) blur(16px);
+}
+html[data-style="spotify"] button:not([role])[class*="bg-primary"],
+html[data-style="spotify"] button:not([role])[class*="bg-spark"],
+html[data-style="spotify"] button:not([role])[class*="bg-secondary"],
+html[data-style="spotify"] button:not([role])[class*="border-input"],
+html[data-style="spotify"] a[class*="bg-primary"],
+html[data-style="spotify"] a[class*="bg-spark"],
+html[data-style="spotify"] a[class*="bg-secondary"],
+html[data-style="spotify"] a[class*="border-input"] {
+  border-radius: 9999px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.8125rem; box-shadow: none; transition: transform 0.12s ease;
+}
+html[data-style="spotify"] button:not([role])[class*="border-input"],
+html[data-style="spotify"] a[class*="border-input"] {
+  background: transparent; color: #ffffff; border-color: #7c7c7c;
+}
+html[data-style="spotify"] button:not([role])[class*="bg-primary"]:hover,
+html[data-style="spotify"] a[class*="bg-primary"]:hover {
+  transform: scale(1.04); background: #3be477;
+}
+html[data-style="spotify"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html[data-style="spotify"] textarea,
+html[data-style="spotify"] select {
+  border-radius: 9999px;
+  background: var(--card);
+  border-color: var(--input);
+  box-shadow: none;
+}
+html[data-style="spotify"] textarea { border-radius: 12px; }
+html[data-style="spotify"] section.bg-hero {
+  background: linear-gradient(180deg, #1f1f1f 0%, #181818 100%); border-bottom: 0;
+}
+
+/* ---------- Supabase (dari DESIGN.md Supabase) ---------- */
+html[data-style="supabase"] {
+  --radius: 0.5rem;
+  --background: #ffffff;
+  --foreground: #171717;
+  --card: #ffffff;
+  --card-foreground: #171717;
+  --popover: #ffffff;
+  --popover-foreground: #171717;
+  --primary: #3ecf8e;
+  --primary-foreground: #171717;
+  --secondary: #fafafa;
+  --secondary-foreground: #171717;
+  --muted: #fafafa;
+  --muted-foreground: #707070;
+  --accent: #e7f8f0;
+  --accent-foreground: #0f5b3b;
+  --spark: #24b47e;
+  --spark-foreground: #171717;
+  --destructive: #ee0000;
+  --border: #dfdfdf;
+  --input: #c7c7c7;
+  --ring: #3ecf8e;
+  --hero: #1c1c1c;
+  --hero-foreground: #ffffff;
+  --hero-muted: #b2b2b2;
+  --hero-line: rgb(255 255 255 / 0.12);
+  --hero-panel: rgb(255 255 255 / 0.05);
+}
+html.dark[data-style="supabase"] {
+  --background: #1c1c1c;
+  --foreground: #ededed;
+  --card: #202020;
+  --card-foreground: #ededed;
+  --popover: #242424;
+  --popover-foreground: #ededed;
+  --primary: #3ecf8e;
+  --primary-foreground: #171717;
+  --secondary: #262626;
+  --secondary-foreground: #ededed;
+  --muted: #232323;
+  --muted-foreground: #9a9a9a;
+  --accent: #173627;
+  --accent-foreground: #9be8c3;
+  --spark: #3ecf8e;
+  --border: rgba(255,255,255,0.1);
+  --input: rgba(255,255,255,0.16);
+  --ring: #3ecf8e;
+  --hero: #171717;
+}
+html[data-style="supabase"] body { font-family: "Circular", "Inter", "Helvetica Neue", helvetica, arial, "IBM Plex Sans", sans-serif; }
+html[data-style="supabase"] h1,
+html[data-style="supabase"] h2,
+html[data-style="supabase"] h3 {
+  font-family: "Circular", "Inter", "Helvetica Neue", helvetica, arial, "IBM Plex Sans", sans-serif;
+  font-weight: 500; letter-spacing: -0.03em; line-height: 1.1;
+}
+html[data-style="supabase"] .shadow,
+html[data-style="supabase"] .shadow-sm,
+html[data-style="supabase"] .shadow-md,
+html[data-style="supabase"] .shadow-lg,
+html[data-style="supabase"] .shadow-xl { box-shadow: none !important; }
+html[data-style="supabase"] .bg-card,
+html[data-style="supabase"] .bg-popover {
+  border-radius: 12px; box-shadow: none;
+}
+html[data-style="supabase"] [role="dialog"],
+html[data-style="supabase"] [role="menu"] {
+  border-radius: 12px;
+  box-shadow: none;
+}
+html[data-style="supabase"] header.sticky {
+  background: rgba(255, 255, 255, 0.9); border-color: #ededed;
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  backdrop-filter: saturate(180%) blur(16px);
+}
+html.dark[data-style="supabase"] header.sticky {
+  background: rgba(28, 28, 28, 0.85); border-color: rgba(255,255,255,0.1);
+}
+html[data-style="supabase"] button:not([role])[class*="bg-primary"],
+html[data-style="supabase"] button:not([role])[class*="bg-spark"],
+html[data-style="supabase"] button:not([role])[class*="bg-secondary"],
+html[data-style="supabase"] button:not([role])[class*="border-input"],
+html[data-style="supabase"] a[class*="bg-primary"],
+html[data-style="supabase"] a[class*="bg-spark"],
+html[data-style="supabase"] a[class*="bg-secondary"],
+html[data-style="supabase"] a[class*="border-input"] {
+  border-radius: 6px; font-weight: 500; box-shadow: none;
+}
+html[data-style="supabase"] button:not([role])[class*="border-input"],
+html[data-style="supabase"] a[class*="border-input"] {
+  background: var(--card); color: var(--foreground); border-color: var(--input);
+}
+html[data-style="supabase"] button:not([role])[class*="bg-primary"]:hover,
+html[data-style="supabase"] a[class*="bg-primary"]:hover {
+  background: #24b47e;
+}
+html[data-style="supabase"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html[data-style="supabase"] textarea,
+html[data-style="supabase"] select {
+  border-radius: 8px;
+  background: var(--card);
+  border-color: var(--input);
+  box-shadow: none;
+}
+html[data-style="supabase"] section.bg-hero {
+  background: #1c1c1c; border-bottom: 0;
+}
+
+/* ---------- Vercel (dari DESIGN.md Vercel) ---------- */
+html[data-style="vercel"] {
+  --radius: 0.5rem;
+  --background: #fafafa;
+  --foreground: #171717;
+  --card: #ffffff;
+  --card-foreground: #171717;
+  --popover: #ffffff;
+  --popover-foreground: #171717;
+  --primary: #171717;
+  --primary-foreground: #ffffff;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #171717;
+  --muted: #f5f5f5;
+  --muted-foreground: #666666;
+  --accent: #ebebeb;
+  --accent-foreground: #171717;
+  --spark: #0070f3;
+  --spark-foreground: #ffffff;
+  --destructive: #ee0000;
+  --border: #ebebeb;
+  --input: #d4d4d4;
+  --ring: #0070f3;
+  --hero: #171717;
+  --hero-foreground: #ffffff;
+  --hero-muted: #a1a1a1;
+  --hero-line: rgb(255 255 255 / 0.14);
+  --hero-panel: rgb(255 255 255 / 0.05);
+}
+html.dark[data-style="vercel"] {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --card: #111111;
+  --card-foreground: #ededed;
+  --popover: #171717;
+  --popover-foreground: #ededed;
+  --primary: #ededed;
+  --primary-foreground: #0a0a0a;
+  --secondary: #1a1a1a;
+  --secondary-foreground: #ededed;
+  --muted: #161616;
+  --muted-foreground: #a1a1a1;
+  --accent: #222222;
+  --accent-foreground: #ededed;
+  --spark: #3291ff;
+  --border: rgba(255,255,255,0.1);
+  --input: rgba(255,255,255,0.16);
+  --ring: #3291ff;
+  --hero: #171717;
+}
+html[data-style="vercel"] body { font-family: "Geist", "Inter", system-ui, -apple-system, "IBM Plex Sans", sans-serif; }
+html[data-style="vercel"] h1,
+html[data-style="vercel"] h2,
+html[data-style="vercel"] h3 {
+  font-family: "Geist", "Inter", system-ui, -apple-system, "IBM Plex Sans", sans-serif;
+  font-weight: 600; letter-spacing: -0.04em; line-height: 1.1;
+}
+html[data-style="vercel"] .shadow,
+html[data-style="vercel"] .shadow-sm,
+html[data-style="vercel"] .shadow-md,
+html[data-style="vercel"] .shadow-lg,
+html[data-style="vercel"] .shadow-xl { box-shadow: none !important; }
+html[data-style="vercel"] .bg-card,
+html[data-style="vercel"] .bg-popover {
+  border-radius: 10px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 1px 1px rgba(0,0,0,0.02), 0 2px 2px rgba(0,0,0,0.04);
+}
+html.dark[data-style="vercel"] .bg-card,
+html.dark[data-style="vercel"] .bg-popover {
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.1);
+}
+html[data-style="vercel"] [role="dialog"],
+html[data-style="vercel"] [role="menu"] {
+  border-radius: 12px;
+  box-shadow: none;
+}
+html[data-style="vercel"] header.sticky {
+  background: rgba(250, 250, 250, 0.85); border-color: #ebebeb;
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  backdrop-filter: saturate(180%) blur(16px);
+}
+html.dark[data-style="vercel"] header.sticky {
+  background: rgba(10, 10, 10, 0.85); border-color: rgba(255,255,255,0.1);
+}
+html[data-style="vercel"] button:not([role])[class*="bg-primary"],
+html[data-style="vercel"] button:not([role])[class*="bg-spark"],
+html[data-style="vercel"] button:not([role])[class*="bg-secondary"],
+html[data-style="vercel"] button:not([role])[class*="border-input"],
+html[data-style="vercel"] a[class*="bg-primary"],
+html[data-style="vercel"] a[class*="bg-spark"],
+html[data-style="vercel"] a[class*="bg-secondary"],
+html[data-style="vercel"] a[class*="border-input"] {
+  border-radius: 9999px; font-weight: 500; box-shadow: none;
+}
+html[data-style="vercel"] button:not([role])[class*="border-input"],
+html[data-style="vercel"] a[class*="border-input"] {
+  background: var(--card); color: var(--foreground); border-color: var(--input);
+}
+html[data-style="vercel"] button:not([role])[class*="bg-primary"]:hover,
+html[data-style="vercel"] a[class*="bg-primary"]:hover {
+  opacity: 0.88;
+}
+html[data-style="vercel"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html[data-style="vercel"] textarea,
+html[data-style="vercel"] select {
+  border-radius: 8px;
+  background: var(--card);
+  border-color: var(--input);
+  box-shadow: none;
+}
+html[data-style="vercel"] section.bg-hero {
+  background: #171717; border-bottom: 0;
+}
+
 /* Pengaturan "Kurangi animasi" (class di <html>); aturan sama dengan prefers-reduced-motion di bawah. */
 html.reduce-motion *,
 html.reduce-motion *::before,
@@ -938,5 +1608,28 @@ html.reduce-motion .caret {
   .caret {
     animation: none !important;
     opacity: 1;
+  }
+}
+
+/* Tekstur grid halus di latar hero (menambah kedalaman tanpa glow/glassmorphism) */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, var(--hero-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--hero-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 90% at 75% 40%, #000 0%, transparent 72%);
+  mask-image: radial-gradient(ellipse 85% 90% at 75% 40%, #000 0%, transparent 72%);
+}
+
+/* Transisi hover halus untuk kartu interaktif */
+.surface-hover {
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+.surface-hover:hover {
+  border-color: color-mix(in oklab, var(--primary) 45%, var(--border));
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.reduce-motion) .surface-hover:hover {
+    transform: translateY(-1px);
   }
 }

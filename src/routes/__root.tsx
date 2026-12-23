@@ -151,7 +151,7 @@ function RootShell({ children }: { children: ReactNode }) {
         {/* Kunci "xpplg3-theme" harus sama dengan hooks/use-theme.tsx, dan "xpplg3-prefs" dengan lib/preferences.ts */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('xpplg3-theme');var d=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;if(d)r.classList.add('dark');}catch(e){}try{var p=JSON.parse(localStorage.getItem('xpplg3-prefs')||'{}');if([90,112,125].indexOf(p.fontScale)>-1)document.documentElement.style.fontSize=p.fontScale+'%';if(p.reduceMotion===true)document.documentElement.classList.add('reduce-motion');if(['brutal','glass','neu','cyber','retro'].indexOf(p.uiStyle)>-1)document.documentElement.setAttribute('data-style',p.uiStyle);}catch(e){}})();`,
+            __html: `(function(){try{var t=localStorage.getItem('xpplg3-theme');var d=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;if(d)r.classList.add('dark');}catch(e){}try{var p=JSON.parse(localStorage.getItem('xpplg3-prefs')||'{}');if([90,112,125].indexOf(p.fontScale)>-1)document.documentElement.style.fontSize=p.fontScale+'%';if(p.reduceMotion===true)document.documentElement.classList.add('reduce-motion');if(['brutal','glass','neu','cyber','retro','apple','linear','notion','spotify','supabase','vercel'].indexOf(p.uiStyle)>-1)document.documentElement.setAttribute('data-style',p.uiStyle);}catch(e){}})();`,
           }}
         />
         <HeadContent />
@@ -237,17 +237,17 @@ function Header() {
     "flex h-12 items-center border-b border-border text-sm font-medium text-muted-foreground transition-colors hover:text-foreground";
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/90 backdrop-blur">
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link
           to="/"
-          className="flex shrink-0 items-center gap-3 rounded-md"
+          className="group flex shrink-0 items-center gap-3 rounded-md"
           aria-label="X PPLG 3, SMKN 1 Leuwimunding. Ke beranda"
         >
           {/* Monogram yang sama dengan ikon aplikasi (navy + teal), jadi header dan ikon di layar utama satu identitas */}
           <span
             aria-hidden="true"
-            className="grid h-9 w-9 place-items-center rounded-md bg-[#141824] font-mono text-[13px] font-medium tracking-tight text-[#2fb6a3] ring-1 ring-inset ring-white/10"
+            className="grid h-9 w-9 place-items-center rounded-md bg-[#141824] font-mono text-[13px] font-medium tracking-tight text-[#2fb6a3] ring-1 ring-inset ring-white/10 transition-transform group-hover:scale-[1.03]"
           >
             X3
           </span>
@@ -314,7 +314,7 @@ function Header() {
         // Bisa digulir: dulu daftar 17 tautan tidak muat di HP pendek dan tombol Logout tidak bisa dijangkau.
         <div
           id="mobile-menu"
-          className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-border px-4 pb-8 pt-5 lg:hidden"
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-border bg-background px-4 pb-8 pt-5 lg:hidden"
         >
           <MenuLabel>// halaman</MenuLabel>
           <nav aria-label="Menu utama" className="grid grid-cols-2 gap-x-6 border-t border-border">
@@ -406,12 +406,13 @@ function LogoutButton({ onDone }: { onDone?: () => void }) {
 function Footer() {
   const footerLinks = [
     { to: "/jadwal", label: "jadwal" },
+    { to: "/tugas", label: "tugas" },
     { to: "/blog", label: "blog" },
     { to: "/portofolio", label: "portofolio" },
     { to: "/pengaturan", label: "pengaturan" },
   ];
   return (
-    <footer className="border-t border-border">
+    <footer className="border-t border-border bg-card/40">
       <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-8 sm:flex-row sm:items-start sm:justify-between sm:px-6 lg:px-8">
         <div>
           <p className="font-display text-sm font-semibold tracking-tight">X PPLG 3</p>
@@ -421,7 +422,7 @@ function Footer() {
         </div>
         <nav aria-label="Tautan footer" className="flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs">
           {footerLinks.map((link) => (
-            <Link key={link.to} to={link.to} className="text-muted-foreground transition-colors hover:text-foreground">
+            <Link key={link.to} to={link.to} className="text-muted-foreground transition-colors hover:text-primary">
               {link.label}
             </Link>
           ))}

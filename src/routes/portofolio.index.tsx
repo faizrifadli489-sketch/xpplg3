@@ -137,85 +137,85 @@ function PortofolioPage() {
         </div>
 
         <div className="flex flex-wrap gap-2">
-        <Button asChild variant="outline">
-          <Link to="/portofolio/playground">
-            <Code2 className="mr-1 h-4 w-4" /> Playground Kode
-          </Link>
-        </Button>
-        {studentId && (
-          <Dialog open={open} onOpenChange={setOpen}>
-            <DialogTrigger asChild>
-              <Button onClick={openCreate}>
-                <Plus className="mr-1 h-4 w-4" /> Tambah Karya
-              </Button>
-            </DialogTrigger>
-            <DialogContent className="max-h-[90vh] overflow-y-auto">
-              <DialogHeader>
-                <DialogTitle>{editing ? "Edit Karya" : "Tambah Karya"}</DialogTitle>
-              </DialogHeader>
-              <form
-                className="space-y-4"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  saveMutation.mutate();
-                }}
-              >
-                <div className="space-y-2">
-                  <Label htmlFor="p-title">Judul proyek</Label>
-                  <Input
-                    id="p-title"
-                    value={form.title}
-                    onChange={(e) => setForm({ ...form, title: e.target.value })}
-                    required
+          <Button asChild variant="outline">
+            <Link to="/portofolio/playground">
+              <Code2 className="mr-1 h-4 w-4" /> Playground Kode
+            </Link>
+          </Button>
+          {studentId && (
+            <Dialog open={open} onOpenChange={setOpen}>
+              <DialogTrigger asChild>
+                <Button onClick={openCreate}>
+                  <Plus className="mr-1 h-4 w-4" /> Tambah Karya
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="max-h-[90vh] overflow-y-auto">
+                <DialogHeader>
+                  <DialogTitle>{editing ? "Edit Karya" : "Tambah Karya"}</DialogTitle>
+                </DialogHeader>
+                <form
+                  className="space-y-4"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    saveMutation.mutate();
+                  }}
+                >
+                  <div className="space-y-2">
+                    <Label htmlFor="p-title">Judul proyek</Label>
+                    <Input
+                      id="p-title"
+                      value={form.title}
+                      onChange={(e) => setForm({ ...form, title: e.target.value })}
+                      required
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="p-desc">Deskripsi singkat</Label>
+                    <Textarea
+                      id="p-desc"
+                      rows={3}
+                      maxLength={500}
+                      value={form.description}
+                      onChange={(e) => setForm({ ...form, description: e.target.value })}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="p-url">Link (GitHub, itch.io, demo, dll, opsional)</Label>
+                    <Input
+                      id="p-url"
+                      type="url"
+                      placeholder="https://..."
+                      value={form.project_url}
+                      onChange={(e) => setForm({ ...form, project_url: e.target.value })}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="p-team">Dikerjakan bersama (opsional)</Label>
+                    <Input
+                      id="p-team"
+                      placeholder="misal: bersama Budi & Sari"
+                      maxLength={150}
+                      value={form.team_note}
+                      onChange={(e) => setForm({ ...form, team_note: e.target.value })}
+                    />
+                  </div>
+                  <PortfolioThumbnail
+                    value={form.image_url}
+                    onChange={(url) => setForm((f) => ({ ...f, image_url: url }))}
+                    onBusyChange={setUploading}
+                    projectUrl={form.project_url}
+                    folder="portfolio"
+                    label="Thumbnail (opsional)"
                   />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="p-desc">Deskripsi singkat</Label>
-                  <Textarea
-                    id="p-desc"
-                    rows={3}
-                    maxLength={500}
-                    value={form.description}
-                    onChange={(e) => setForm({ ...form, description: e.target.value })}
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="p-url">Link (GitHub, itch.io, demo, dll, opsional)</Label>
-                  <Input
-                    id="p-url"
-                    type="url"
-                    placeholder="https://..."
-                    value={form.project_url}
-                    onChange={(e) => setForm({ ...form, project_url: e.target.value })}
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="p-team">Dikerjakan bersama (opsional)</Label>
-                  <Input
-                    id="p-team"
-                    placeholder="misal: bersama Budi & Sari"
-                    maxLength={150}
-                    value={form.team_note}
-                    onChange={(e) => setForm({ ...form, team_note: e.target.value })}
-                  />
-                </div>
-                <PortfolioThumbnail
-                  value={form.image_url}
-                  onChange={(url) => setForm((f) => ({ ...f, image_url: url }))}
-                  onBusyChange={setUploading}
-                  projectUrl={form.project_url}
-                  folder="portfolio"
-                  label="Thumbnail (opsional)"
-                />
-                <DialogFooter>
-                  <Button type="submit" disabled={saveMutation.isPending || uploading}>
-                    {saveMutation.isPending ? "Menyimpan..." : "Simpan"}
-                  </Button>
-                </DialogFooter>
-              </form>
-            </DialogContent>
-          </Dialog>
-        )}
+                  <DialogFooter>
+                    <Button type="submit" disabled={saveMutation.isPending || uploading}>
+                      {saveMutation.isPending ? "Menyimpan..." : "Simpan"}
+                    </Button>
+                  </DialogFooter>
+                </form>
+              </DialogContent>
+            </Dialog>
+          )}
         </div>
       </Reveal>
 
@@ -230,7 +230,7 @@ function PortofolioPage() {
       ) : projects && projects.length > 0 ? (
         <Reveal className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((project) => (
-            <Card key={project.id} className="flex flex-col overflow-hidden rounded-lg shadow-none">
+            <Card key={project.id} className="surface-hover group flex flex-col overflow-hidden rounded-xl shadow-none">
               <div className="flex aspect-video w-full items-center justify-center overflow-hidden bg-muted">
                 {project.image_url ? (
                   <img
@@ -240,34 +240,34 @@ function PortofolioPage() {
                     height={360}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                   />
                 ) : (
                   <ImageIcon className="h-8 w-8 text-muted-foreground/40" />
                 )}
               </div>
               <CardContent className="flex flex-1 flex-col py-4">
-                <h3 className="font-display text-lg font-semibold">{project.title}</h3>
+                <h3 className="font-display text-lg font-semibold leading-snug">{project.title}</h3>
                 <p className="mt-1 text-xs text-muted-foreground">
                   {project.students?.full_name ?? "Siswa"}
                   {project.team_note ? `, ${project.team_note}` : ""}
                 </p>
                 {project.description && (
-                  <p className="mt-2 line-clamp-3 text-sm text-muted-foreground">{project.description}</p>
+                  <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
                 )}
 
-                <div className="mt-4 flex items-center justify-between gap-2">
+                <div className="mt-auto flex items-center justify-between gap-2 border-t border-border/60 pt-3.5">
                   {project.project_url ? (
                     <a
                       href={project.project_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
                     >
                       Lihat proyek <ExternalLink className="h-3.5 w-3.5" />
                     </a>
                   ) : (
-                    <span />
+                    <span className="font-mono text-xs text-muted-foreground">tanpa tautan</span>
                   )}
 
                   {studentId === project.students?.id && (
@@ -306,17 +306,21 @@ function PortofolioPage() {
           <h2 className="font-display text-2xl font-semibold tracking-tight">Karya Kode</h2>
           <Reveal className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {codes.map((c) => (
-              <Link key={c.id} to="/portofolio/$slug" params={{ slug: c.slug }} className="block">
-                <Card className="h-full rounded-lg shadow-none transition-colors hover:border-primary/50">
-                  <CardContent className="py-4">
-                    <div className="mb-2 flex items-center gap-2 text-muted-foreground">
-                      <Code2 className="h-4 w-4" />
-                      <span className="font-mono text-xs">kode</span>
+              <Link key={c.id} to="/portofolio/$slug" params={{ slug: c.slug }} className="group block rounded-xl">
+                <Card className="surface-hover h-full rounded-xl shadow-none">
+                  <CardContent className="flex h-full flex-col py-4">
+                    <div className="mb-2.5 flex items-center gap-2 text-primary">
+                      <span className="grid h-7 w-7 place-items-center rounded-md bg-primary/10">
+                        <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      </span>
+                      <span className="font-mono text-xs text-muted-foreground">playground</span>
                     </div>
-                    <h3 className="font-display text-lg font-semibold">{c.title}</h3>
+                    <h3 className="font-display text-lg font-semibold leading-snug transition-colors group-hover:text-primary">
+                      {c.title}
+                    </h3>
                     <p className="mt-1 text-xs text-muted-foreground">{c.students?.full_name ?? "Siswa"}</p>
                     {c.description && (
-                      <p className="mt-2 line-clamp-3 text-sm text-muted-foreground">{c.description}</p>
+                      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{c.description}</p>
                     )}
                   </CardContent>
                 </Card>

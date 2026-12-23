@@ -2,7 +2,7 @@ import { Fragment, useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Clock3 } from "lucide-react";
 import { listEvents, listPiket, listSchedule } from "@/lib/class.functions";
 import {
   CATEGORY_LABELS,
@@ -71,7 +71,7 @@ export function useToday() {
   return { now, today, showDay };
 }
 
-const NOTE_CLASS = "rounded-lg border border-dashed border-border px-4 py-4 text-sm text-muted-foreground";
+const NOTE_CLASS = "rounded-lg border border-dashed border-border bg-card/50 px-4 py-4 text-sm text-muted-foreground";
 
 type LessonState = "idle" | "past" | "now" | "later";
 
@@ -104,7 +104,7 @@ export function ScheduleList({
   const nextIndex = states.indexOf("later");
 
   return (
-    <ol className="divide-y divide-border overflow-hidden rounded-lg border border-border">
+    <ol className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
       {entries.map((entry, i) => {
         const detail = [entry.teacher, entry.room].filter(Boolean).join(", ");
         const state = states[i];
@@ -114,25 +114,36 @@ export function ScheduleList({
             key={entry.id}
             aria-current={state === "now" ? "time" : undefined}
             className={cn(
-              "flex items-start gap-4 border-l-2 border-l-transparent px-4 py-3",
+              "flex items-start gap-4 border-l-2 border-l-transparent px-4 py-3.5 transition-colors",
               // Warna primer yang diperhalus, bukan "accent": di gaya cyber/retro accent adalah warna neon penuh
               // dan akan membuat teks abu-abu di baris ini tidak terbaca.
               state === "now" && "border-l-primary bg-primary/[0.06] dark:bg-primary/10",
             )}
           >
             <div className="w-12 shrink-0 font-mono text-sm leading-5">
-              <span className={cn("block", dim ? "text-muted-foreground" : "text-foreground")}>
+              <span className={cn("block font-medium", dim ? "text-muted-foreground" : "text-foreground")}>
                 {formatTime(entry.start_time)}
               </span>
               <span className="sr-only"> sampai </span>
-              <span className="block text-muted-foreground">{formatTime(entry.end_time)}</span>
+              <span className="block text-xs text-muted-foreground">{formatTime(entry.end_time)}</span>
             </div>
             <div className="min-w-0 flex-1">
-              <p className={cn("font-medium", dim ? "text-muted-foreground" : "text-foreground")}>{entry.subject}</p>
-              {detail && <p className="text-sm text-muted-foreground">{detail}</p>}
+              <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
+                <p className={cn("font-medium leading-snug", dim ? "text-muted-foreground" : "text-foreground")}>
+                  {entry.subject}
+                </p>
+                {state === "now" && (
+                  <span className="inline-flex shrink-0 items-center gap-1 font-mono text-xs text-primary">
+                    <Clock3 className="h-3 w-3" aria-hidden="true" />
+                    sekarang
+                  </span>
+                )}
+                {i === nextIndex && (
+                  <span className="shrink-0 font-mono text-xs text-muted-foreground">// berikutnya</span>
+                )}
+              </div>
+              {detail && <p className="mt-0.5 text-sm text-muted-foreground">{detail}</p>}
             </div>
-            {state === "now" && <span className="shrink-0 font-mono text-xs text-primary">// sekarang</span>}
-            {i === nextIndex && <span className="shrink-0 font-mono text-xs text-muted-foreground">// berikutnya</span>}
           </li>
         );
       })}
@@ -147,11 +158,24 @@ export function PiketNames({ items }: { items: PiketItem[] }) {
 
   return (
     <div className="flex flex-wrap gap-2">
-      {items.map((item) => (
-        <span key={item.id} className="rounded-full border border-border px-3 py-1 text-sm text-foreground">
-          {item.students?.full_name ?? "(siswa dihapus)"}
-        </span>
-      ))}
+      {items.map((item) => {
+        const name = item.students?.full_name ?? "(siswa dihapus)";
+        const initial = name.trim()[0]?.toUpperCase() ?? "?";
+        return (
+          <span
+            key={item.id}
+            className="inline-flex items-center gap-2 rounded-full border border-border bg-card py-1 pl-1.5 pr-3 text-sm text-foreground transition-colors hover:border-primary/40"
+          >
+            <span
+              aria-hidden="true"
+              className="grid h-5 w-5 place-items-center rounded-full bg-primary/10 font-mono text-[10px] font-medium text-primary"
+            >
+              {initial}
+            </span>
+            {name}
+          </span>
+        );
+      })}
     </div>
   );
 }
@@ -281,15 +305,20 @@ export function EventCard({ event, now }: { event: EventItem; now: number | null
   const live = countdown !== null && mode === "ms";
 
   return (
-    <div className={cn("border-l-2 py-1 pl-4", countdown ? RAIL_CLASSES[countdown.tone] : "border-l-border")}>
+    <div
+      className={cn(
+        "rounded-r-lg border-l-2 py-2 pl-4 pr-2 transition-colors hover:bg-muted/40",
+        countdown ? RAIL_CLASSES[countdown.tone] : "border-l-border",
+      )}
+    >
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
           <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
             {CATEGORY_LABELS[event.category] ?? event.category}
           </p>
-          <p className="mt-1 font-medium text-foreground">{event.title}</p>
+          <p className="mt-1 font-medium leading-snug text-foreground">{event.title}</p>
           <p className="mt-1 text-sm text-muted-foreground">{formatEventDate(event)}</p>
-          {event.description && <p className="mt-2 text-sm text-foreground/80">{event.description}</p>}
+          {event.description && <p className="mt-2 text-sm leading-relaxed text-foreground/80">{event.description}</p>}
         </div>
         {countdown && !live && (
           <span className={`shrink-0 rounded-md px-2.5 py-1 text-xs font-semibold ${TONE_CLASSES[countdown.tone]}`}>
@@ -346,13 +375,24 @@ export function TodayPanel() {
 
   const dayEntries = ((schedule.data ?? []) as ScheduleItem[]).filter((e) => e.day_of_week === showDay);
   const dayPiket = ((piket.data ?? []) as unknown as PiketItem[]).filter((p) => p.day_of_week === showDay);
+  const formattedToday =
+    now === null
+      ? null
+      : new Date(now).toLocaleDateString("id-ID", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+          timeZone: "Asia/Jakarta",
+        });
 
   return (
     <div>
-      <div className="mb-6 flex items-end justify-between gap-4">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-mono text-sm text-muted-foreground">// hari ini</p>
-          <h2 className="font-display text-2xl font-semibold tracking-tight">
+          <p className="font-mono text-sm text-muted-foreground">
+            // hari ini{formattedToday ? ` · ${formattedToday}` : ""}
+          </p>
+          <h2 className="mt-1 font-display text-2xl font-semibold tracking-tight">
             {today === null
               ? "Memuat..."
               : today === 0
@@ -377,12 +417,20 @@ export function TodayPanel() {
       ) : (
         <div className="grid gap-8 md:grid-cols-2 md:gap-10">
           <div>
-            <h3 className="mb-3 text-sm font-semibold">Mata pelajaran</h3>
+            <h3 className="mb-3 flex items-center justify-between text-sm font-semibold">
+              <span>Mata pelajaran</span>
+              <span className="font-mono text-xs font-normal text-muted-foreground">{dayEntries.length} mapel</span>
+            </h3>
             <ScheduleList entries={dayEntries} now={now} isToday={today !== null && today === showDay} />
           </div>
           <div className="space-y-8">
             <div>
-              <h3 className="mb-3 text-sm font-semibold">Piket</h3>
+              <h3 className="mb-3 flex items-center justify-between text-sm font-semibold">
+                <span>Piket</span>
+                {dayPiket.length > 0 && (
+                  <span className="font-mono text-xs font-normal text-muted-foreground">{dayPiket.length} siswa</span>
+                )}
+              </h3>
               <PiketNames items={dayPiket} />
             </div>
             <div>

@@ -46,16 +46,16 @@ const ARTICLE_FOCUS = "has-[:focus-visible]:outline has-[:focus-visible]:outline
 
 function FeaturedPost({ post }: { post: PostRow }) {
   return (
-    <article className={`group relative grid gap-6 rounded-sm md:grid-cols-5 md:items-center md:gap-10 ${ARTICLE_FOCUS}`}>
+    <article className={`surface-hover group relative grid gap-6 rounded-xl border border-border bg-card p-4 sm:p-6 md:grid-cols-5 md:items-center md:gap-10 ${ARTICLE_FOCUS}`}>
       {post.cover_image_url && (
-        <div className="aspect-video w-full overflow-hidden rounded-md bg-muted md:col-span-3">
+        <div className="aspect-video w-full overflow-hidden rounded-lg bg-muted md:col-span-3">
           <img
             src={post.cover_image_url}
             alt=""
             width={960}
             height={540}
             decoding="async"
-            className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
+            className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
           />
         </div>
       )}
@@ -79,10 +79,10 @@ function FeaturedPost({ post }: { post: PostRow }) {
 
 function PostRowItem({ post }: { post: PostRow }) {
   return (
-    <article className={`group relative flex items-start gap-4 rounded-sm border-b border-border py-5 ${ARTICLE_FOCUS}`}>
+    <article className={`group relative flex items-start gap-4 rounded-lg border-b border-border px-2 py-5 transition-colors hover:bg-muted/40 ${ARTICLE_FOCUS}`}>
       {/* Slot gambar selalu ada supaya judul sejajar, ada atau tidak ada sampulnya */}
       <div
-        className="flex h-[4.5rem] w-32 shrink-0 items-center justify-center overflow-hidden rounded-md bg-muted font-mono text-sm text-muted-foreground"
+        className="flex h-[4.5rem] w-32 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border/60 bg-muted font-mono text-sm text-muted-foreground"
         aria-hidden="true"
       >
         {post.cover_image_url ? (
@@ -93,7 +93,7 @@ function PostRowItem({ post }: { post: PostRow }) {
             height={144}
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-cover"
+            className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
           />
         ) : (
           "//"
@@ -150,7 +150,7 @@ function BlogPage() {
           {rest.length > 0 && (
             <div className="mt-12 border-t border-border pt-2">
               <p className="mb-1 mt-4 font-mono text-xs text-muted-foreground">// sebelumnya</p>
-              <div className="grid gap-x-10 md:grid-cols-2">
+              <div className="grid gap-x-8 md:grid-cols-2">
                 {rest.map((post) => (
                   <PostRowItem key={post.id} post={post} />
                 ))}

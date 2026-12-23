@@ -8,8 +8,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { EmptyState, ErrorState } from "@/components/state-notice";
-import { Search } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { Reveal } from "@/components/reveal";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/siswa")({
   head: () => ({
@@ -30,6 +31,20 @@ function initials(name: string) {
   const first = parts[0]?.[0] ?? "?";
   const last = parts.length > 1 ? (parts[parts.length - 1]?.[0] ?? "") : "";
   return (first + last).toUpperCase();
+}
+
+const AVATAR_TONES = [
+  "bg-primary/12 text-primary",
+  "bg-slate-500/12 text-slate-700 dark:text-slate-200",
+  "bg-blue-500/12 text-blue-700 dark:text-blue-200",
+  "bg-amber-500/12 text-amber-800 dark:text-amber-200",
+  "bg-emerald-500/12 text-emerald-700 dark:text-emerald-200",
+] as const;
+
+function avatarTone(name: string) {
+  let hash = 0;
+  for (let i = 0; i < name.length; i++) hash = (hash * 31 + name.charCodeAt(i)) | 0;
+  return AVATAR_TONES[Math.abs(hash) % AVATAR_TONES.length];
 }
 
 function SiswaPage() {
@@ -80,8 +95,18 @@ function SiswaPage() {
                 placeholder="Nama atau panggilan"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="pl-9"
+                className={cn("pl-9", query && "pr-9")}
               />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  aria-label="Hapus pencarian"
+                  className="absolute right-1 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                >
+                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              )}
             </div>
           </div>
         )}
@@ -105,12 +130,18 @@ function SiswaPage() {
             // Daftar bergaris tipis (seperti daftar absen), bukan 36 kotak berbingkai.
             <ul className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
               {visible.map(({ student, no }) => (
-                <li key={student.id} className="flex items-center gap-3.5 border-b border-border py-3">
+                <li
+                  key={student.id}
+                  className="-mx-2 flex items-center gap-3.5 rounded-md border-b border-border px-2 py-3 transition-colors hover:bg-muted/40"
+                >
                   <span className="w-6 shrink-0 text-right font-mono text-xs text-muted-foreground" aria-hidden="true">
                     {String(no).padStart(2, "0")}
                   </span>
                   <div
-                    className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-muted font-mono text-xs font-medium text-muted-foreground"
+                    className={cn(
+                      "flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full font-mono text-xs font-medium",
+                      student.photo_url ? "bg-muted" : avatarTone(student.full_name),
+                    )}
                     aria-hidden="true"
                   >
                     {student.photo_url ? (

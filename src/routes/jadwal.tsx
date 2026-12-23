@@ -45,7 +45,7 @@ function JadwalPage() {
   const dayPiket = ((piket.data ?? []) as unknown as PiketItem[]).filter((p) => p.day_of_week === activeDay);
 
   return (
-    <section className="mx-auto max-w-4xl px-4 py-20 sm:px-6 lg:px-8">
+    <section className="mx-auto max-w-4xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
       <Reveal>
         <p className="mb-3 font-mono text-sm text-muted-foreground">// hari ini & seterusnya</p>
         <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">Jadwal & Piket</h1>
@@ -53,7 +53,11 @@ function JadwalPage() {
           Jadwal pelajaran, siapa yang piket, dan hitung mundur acara penting kelas X PPLG 3.
         </p>
 
-        <div role="group" aria-label="Pilih hari" className="mt-8 flex flex-wrap gap-2">
+        <div
+          role="group"
+          aria-label="Pilih hari"
+          className="scrollbar-none -mx-4 mt-8 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
+        >
           {SCHOOL_DAYS.map((day) => (
             <button
               key={day}
@@ -61,10 +65,10 @@ function JadwalPage() {
               aria-pressed={day === activeDay}
               onClick={() => setSelectedDay(day)}
               className={cn(
-                "inline-flex h-10 items-center gap-1.5 rounded-md border px-3.5 text-sm font-medium transition-colors",
+                "inline-flex h-10 shrink-0 items-center gap-1.5 rounded-md border px-3.5 text-sm font-medium transition-colors md:h-9",
                 day === activeDay
                   ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border text-foreground hover:bg-accent hover:text-accent-foreground",
+                  : "border-border bg-card text-foreground hover:bg-accent hover:text-accent-foreground",
               )}
             >
               {DAY_LABELS[day]}
@@ -96,11 +100,19 @@ function JadwalPage() {
       ) : (
         <div className="mt-8 grid gap-8 md:grid-cols-[2fr_1fr]">
           <div>
-            <h2 className="mb-3 text-sm font-semibold">Mata pelajaran hari {DAY_LABELS[activeDay]}</h2>
+            <h2 className="mb-3 flex items-center justify-between text-sm font-semibold">
+              <span>Mata pelajaran hari {DAY_LABELS[activeDay]}</span>
+              <span className="font-mono text-xs font-normal text-muted-foreground">{dayEntries.length} mapel</span>
+            </h2>
             <ScheduleList entries={dayEntries} now={now} isToday={today === activeDay} />
           </div>
           <div>
-            <h2 className="mb-3 text-sm font-semibold">Piket hari {DAY_LABELS[activeDay]}</h2>
+            <h2 className="mb-3 flex items-center justify-between text-sm font-semibold">
+              <span>Piket hari {DAY_LABELS[activeDay]}</span>
+              {dayPiket.length > 0 && (
+                <span className="font-mono text-xs font-normal text-muted-foreground">{dayPiket.length} siswa</span>
+              )}
+            </h2>
             <PiketNames items={dayPiket} />
           </div>
         </div>

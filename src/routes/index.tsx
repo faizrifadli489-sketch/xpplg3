@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import { Users, BookOpen, Network, Code2, ArrowRight } from "lucide-react";
+import { Users, BookOpen, Network, Code2, ClipboardList, ArrowRight, FolderOpen, FileCode2, Megaphone } from "lucide-react";
 import { TodayPanel } from "@/components/class-widgets";
 import { Reveal } from "@/components/reveal";
 import { TypewriterHeading } from "@/components/typewriter-heading";
@@ -35,6 +35,7 @@ export const Route = createFileRoute("/")({
 const routeFiles = [
   { to: "/profil", file: "profil.tsx" },
   { to: "/jadwal", file: "jadwal.tsx" },
+  { to: "/tugas", file: "tugas.tsx" },
   { to: "/siswa", file: "siswa.tsx" },
   { to: "/acak", file: "acak.tsx" },
   { to: "/blog", file: "blog.tsx" },
@@ -63,7 +64,7 @@ const sections = [
   },
   {
     to: "/tugas",
-    icon: BookOpen,
+    icon: ClipboardList,
     title: "Pusat Tugas",
     description: "Lihat deadline dan keterangan tugas kelas.",
   },
@@ -82,18 +83,18 @@ function HomePage() {
 
   return (
     <>
-      {/* Hero lebih pendek dari sebelumnya (py-32 -> py-24 di desktop, py-20 -> py-14 di HP) supaya
-          jadwal hari ini, isi yang paling sering dicari, sudah terlihat di layar pertama. */}
-      <section className="border-b border-hero-line bg-hero text-hero-foreground">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+      {/* Hero ringkas supaya jadwal hari ini sudah terlihat di layar pertama. */}
+      <section className="relative overflow-hidden border-b border-hero-line bg-hero text-hero-foreground">
+        <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0 opacity-60" />
+        <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
           <div className="flex flex-col items-start gap-10 lg:flex-row lg:items-center lg:justify-between lg:gap-14">
             <Reveal className="w-full max-w-xl">
               <p className="mb-4 font-mono text-sm text-hero-muted">// SMKN 1 Leuwimunding</p>
               <TypewriterHeading
                 phrases={taglines}
-                className="font-display text-4xl font-semibold tracking-tight sm:text-6xl"
+                className="font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl"
               />
-              <p className="mt-5 max-w-md text-base text-hero-muted sm:text-lg">
+              <p className="mt-5 max-w-md text-base leading-relaxed text-hero-muted sm:text-lg">
                 Pengembangan Perangkat Lunak dan Gim. Belajar menulis kode, merancang gim, dan
                 membangun proyek nyata bersama satu kelas.
               </p>
@@ -126,8 +127,9 @@ function HomePage() {
                   <Link
                     key={route.to}
                     to={route.to}
-                    className="shrink-0 rounded-md border border-hero-line px-3 py-2 font-mono text-sm text-hero-foreground transition-colors hover:bg-hero-foreground/10"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-hero-line bg-hero-panel px-3 py-2 font-mono text-sm text-hero-foreground transition-colors hover:bg-hero-foreground/10"
                   >
+                    <FileCode2 className="h-3.5 w-3.5 text-hero-muted" aria-hidden="true" />
                     {route.file}
                   </Link>
                 ))}
@@ -136,18 +138,27 @@ function HomePage() {
 
             <Reveal
               delay={150}
-              className="hidden w-72 shrink-0 rounded-lg border border-hero-line bg-hero-panel p-4 lg:block"
+              className="hidden w-80 shrink-0 overflow-hidden rounded-lg border border-hero-line bg-hero-panel lg:block"
             >
-              <p className="mb-2 px-2 font-mono text-xs text-hero-muted">src/routes</p>
-              <ul className="space-y-0.5">
+              <div className="flex items-center justify-between border-b border-hero-line px-4 py-2.5">
+                <span className="inline-flex items-center gap-2 font-mono text-xs text-hero-muted">
+                  <FolderOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                  src/routes
+                </span>
+                <span className="font-mono text-[11px] text-hero-muted">{routeFiles.length} file</span>
+              </div>
+              <ul className="space-y-0.5 p-2">
                 {routeFiles.map((route) => (
                   <li key={route.to}>
                     <Link
                       to={route.to}
-                      className="group flex items-center justify-between rounded-md px-2 py-2 font-mono text-sm text-hero-foreground transition-colors hover:bg-hero-foreground/10"
+                      className="group flex items-center justify-between rounded-md px-2.5 py-2 font-mono text-sm text-hero-foreground transition-colors hover:bg-hero-foreground/10"
                     >
-                      <span>{route.file}</span>
-                      <ArrowRight className="h-3.5 w-3.5 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" />
+                      <span className="inline-flex items-center gap-2">
+                        <FileCode2 className="h-3.5 w-3.5 text-hero-muted transition-colors group-hover:text-hero-foreground" aria-hidden="true" />
+                        {route.file}
+                      </span>
+                      <ArrowRight className="h-3.5 w-3.5 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100 group-focus-visible:opacity-100" />
                     </Link>
                   </li>
                 ))}
@@ -159,10 +170,17 @@ function HomePage() {
 
       {announcement.data && (
         <section className="mx-auto max-w-4xl px-4 pt-8 sm:px-6 sm:pt-10 lg:px-8">
-          <div className="rounded-lg border border-spark/40 bg-spark/10 px-4 py-4">
-            <p className="font-mono text-xs text-spark">// pengumuman</p>
-            <h2 className="mt-1 font-display font-semibold">{announcement.data.title}</h2>
-            <p className="mt-1 whitespace-pre-wrap text-sm text-muted-foreground">{announcement.data.message}</p>
+          <div className="flex items-start gap-3.5 rounded-lg border border-border border-l-4 border-l-spark bg-card px-4 py-4 sm:px-5">
+            <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-md bg-spark/12 text-foreground">
+              <Megaphone className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <div className="min-w-0">
+              <p className="font-mono text-xs text-muted-foreground">// pengumuman</p>
+              <h2 className="mt-0.5 font-display text-base font-semibold text-foreground">{announcement.data.title}</h2>
+              <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-muted-foreground">
+                {announcement.data.message}
+              </p>
+            </div>
           </div>
         </section>
       )}
@@ -175,19 +193,24 @@ function HomePage() {
 
       <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <p className="mb-4 font-mono text-sm text-muted-foreground">// jelajahi</p>
-        <div className="border-y border-border">
+        <div className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
           {sections.map((section, index) => (
-            <Reveal key={section.to} delay={index * 90} className="border-b border-border last:border-b-0">
+            <Reveal key={section.to} delay={index * 70}>
               <Link
                 to={section.to}
-                className="group flex items-center gap-5 py-5 transition-colors hover:bg-muted/40"
+                className="group flex items-center gap-4 px-4 py-4 transition-colors hover:bg-muted/50 sm:gap-5 sm:px-6 sm:py-5"
               >
-                <section.icon className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+                <span className="hidden w-6 shrink-0 font-mono text-xs text-muted-foreground sm:inline-block" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                  <section.icon className="h-5 w-5" aria-hidden="true" />
+                </span>
                 <div className="min-w-0 flex-1">
-                  <h3 className="font-display text-lg font-semibold">{section.title}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">{section.description}</p>
+                  <h3 className="font-display text-base font-semibold sm:text-lg">{section.title}</h3>
+                  <p className="mt-0.5 text-sm text-muted-foreground">{section.description}</p>
                 </div>
-                <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1" />
+                <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition-all group-hover:translate-x-1 group-hover:text-primary" />
               </Link>
             </Reveal>
           ))}

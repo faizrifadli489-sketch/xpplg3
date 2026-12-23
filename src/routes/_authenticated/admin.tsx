@@ -57,21 +57,25 @@ function AdminLayout() {
   const tabs = ALL_TABS.filter((tab) => tab.roles.some((role) => roles.has(role)));
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Dashboard Admin</h1>
-      <p className="mt-2 text-muted-foreground">
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+      <p className="mb-2 font-mono text-sm text-muted-foreground">// panel pengurus</p>
+      <h1 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">Dashboard Admin</h1>
+      <p className="mt-2 max-w-3xl text-sm text-muted-foreground sm:text-base">
         Kelola siswa dan akun, blog, organisasi, jadwal, acara, tugas, kotak saran, voting, kas, portofolio, dan
         profil kelas.
       </p>
 
-      <nav className="mt-6 flex flex-wrap gap-1 border-b border-border pb-2">
+      <nav
+        aria-label="Menu admin"
+        className="scrollbar-none -mx-4 mt-6 flex gap-1.5 overflow-x-auto border-b border-border px-4 pb-3 sm:mx-0 sm:flex-wrap sm:px-0"
+      >
         {tabs.map((tab) => (
           <Link
             key={tab.to}
             to={tab.to}
             activeOptions={{ exact: tab.exact ?? false }}
-            className="rounded-md px-3 py-2 text-sm font-medium text-foreground/70 transition-colors hover:bg-accent hover:text-accent-foreground"
-            activeProps={{ className: "bg-accent text-accent-foreground" }}
+            className="inline-flex h-10 shrink-0 items-center rounded-md border border-transparent px-3.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground md:h-9"
+            activeProps={{ className: "border-primary/20 bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground" }}
           >
             {tab.label}
           </Link>
